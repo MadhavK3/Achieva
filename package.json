@@ -1,13 +1,19 @@
 {
-  "name": "webd",
+  "name": "achieva",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Achieva - Coding learning and progress tracking platform (First-year project)",
+  "main": "App.js",
   "scripts": {
-    "start": "nodemon App.js"
+    "start": "nodemon App.js",
+    "serve": "node App.js"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "achieva",
+    "coding-platform",
+    "express",
+    "ejs"
+  ],
+  "author": "Madhav Khobare, Om Bharambe, Atharva Lokhande",
   "license": "ISC",
   "packageManager": "pnpm@10.7.1",
   "dependencies": {

@@ -12,7 +12,7 @@
                         <div class="logo-icon">
                             <i class="fas fa-code"></i>
                         </div>
-                        <div class="logo-text">CodeTrack</div>
+                        <div class="logo-text">Achieva</div>
                     </div>
                     <h1 class="auth-title">Welcome Back</h1>
                     <p class="auth-subtitle">Please enter your credentials to login</p>
@@ -51,7 +51,7 @@
                         <div class="logo-icon">
                             <i class="fas fa-code"></i>
                         </div>
-                        <div class="logo-text">CodeTrack</div>
+                        <div class="logo-text">Achieva</div>
                     </div>
                     <h1 class="auth-title">Create Account</h1>
                     <p class="auth-subtitle">Join us to start your coding journey</p>
@@ -104,7 +104,7 @@
                         <div class="logo-icon">
                             <i class="fas fa-code"></i>
                         </div>
-                        <div class="logo-text">CodeTrack</div>
+                        <div class="logo-text">Achieva</div>
                     </div>
                     <h1 class="auth-title">Reset Password</h1>
                     <p class="auth-subtitle">Enter your email to receive a reset link</p>
@@ -198,17 +198,23 @@
                 // Form validation and submission
                 document.getElementById('login-form').addEventListener('submit', function (e) {
                     e.preventDefault();
-                    // Add your login logic here
-                    console.log('Login form submitted');
-                    // Redirect to course list after successful login
-                    window.location.href = 'course list.html';
+                    window.location.href = '/dashboard';
                 });
 
                 document.getElementById('signup-form').addEventListener('submit', function (e) {
                     e.preventDefault();
-                    // Add your signup logic here
-                    console.log('Signup form submitted');
-                    // After successful signup, switch to login
+                    const password = document.getElementById('signup-password').value;
+                    const confirmPassword = document.getElementById('signup-confirm').value;
+                    const confirmError = document.getElementById('signup-confirm-error');
+
+                    if (password !== confirmPassword) {
+                        confirmError.textContent = 'Passwords do not match';
+                        confirmError.style.display = 'block';
+                        return;
+                    }
+
+                    confirmError.textContent = '';
+                    confirmError.style.display = 'none';
                     switchForms('signup-card', 'login-card');
                 });
 

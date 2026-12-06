@@ -15,7 +15,7 @@
         <div class="floating-code-element" style="top: 65%; left: 30%;">pass</div>
 
         <header>
-            <div class="logo">
+            <div class="logo" onclick="window.location.href='/'" style="cursor: pointer;">
                 <div class="logo-icon">
                     <i class="fas fa-code"></i>
                 </div>
@@ -134,7 +134,7 @@
                     <div class="stat-title">Next Milestone</div>
                     <div class="stat-value">150 Problems</div>
                     <div class="stat-change positive">
-                        <i class="fas fa-trophy"></i> 23 to go
+                        <i class="fas fa-trophy"></i> 7 to go
                     </div>
                 </div>
             </div>
@@ -254,10 +254,10 @@
                                 <option value="javascript">JavaScript</option>
                             </select>
                             <div class="editor-actions">
-                                <button class="editor-btn">
+                                <button class="editor-btn" type="button" onclick="copyCode()">
                                     <i class="fas fa-copy"></i> Copy
                                 </button>
-                                <button class="editor-btn">
+                                <button class="editor-btn" type="button" onclick="resetCode()">
                                     <i class="fas fa-redo"></i> Reset
                                 </button>
                             </div>
@@ -569,6 +569,12 @@ target = 6</pre>
                 const resultIcon = resultDiv.querySelector('.result-icon');
                 const resultText = resultDiv.querySelector('.result-text');
 
+                // Reset test cases before running
+                testCases.forEach(tc => {
+                    tc.textContent = 'Pending';
+                    tc.className = 'test-case-status pending';
+                });
+
                 // Show loading state
                 resultIcon.className = 'fas fa-circle-notch fa-spin result-icon';
                 resultText.textContent = 'Running code...';
@@ -605,9 +611,16 @@ target = 6</pre>
             }
 
             function submitCode() {
+                const testCases = document.querySelectorAll('.test-case-status');
                 const resultDiv = document.querySelector('.compiler-result');
                 const resultIcon = resultDiv.querySelector('.result-icon');
                 const resultText = resultDiv.querySelector('.result-text');
+
+                // Reset test cases before running
+                testCases.forEach(tc => {
+                    tc.textContent = 'Pending';
+                    tc.className = 'test-case-status pending';
+                });
 
                 // Show loading state
                 resultIcon.className = 'fas fa-circle-notch fa-spin result-icon';
@@ -630,21 +643,21 @@ target = 6</pre>
                 }, 2000);
             }
 
-            // Close modal when clicking outside
+            // Close modal when clicking outside or pressing Escape
             window.onclick = function (event) {
                 if (event.target.classList.contains('compiler-modal')) {
                     closeCompiler();
                 }
-            }
+            };
 
-            // Language selector change
-            document.getElementById('languageSelector').addEventListener('change', function () {
-                const language = this.value;
-                const editor = document.getElementById('code-editor');
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape' && document.getElementById('compilerModal').style.display === 'block') {
+                    closeCompiler();
+                }
+            });
 
-                switch (language) {
-                    case 'cpp':
-                        editor.value = `#include <iostream>
+            const CODE_TEMPLATES = {
+                cpp: `#include <iostream>
 #include <vector>
 #include <unordered_map>
 
@@ -670,10 +683,8 @@ int main() {
         cout << num << " ";
     }
     return 0;
-}`;
-                        break;
-                    case 'java':
-                        editor.value = `import java.util.HashMap;
+}`,
+                java: `import java.util.HashMap;
 import java.util.Map;
 
 class Solution {
@@ -698,10 +709,8 @@ class Solution {
             System.out.print(num + " ");
         }
     }
-}`;
-                        break;
-                    case 'python':
-                        editor.value = `def two_sum(nums, target):
+}`,
+                python: `def two_sum(nums, target):
     num_map = {}
     for i, num in enumerate(nums):
         complement = target - num
@@ -713,10 +722,8 @@ class Solution {
 # Example usage
 nums = [2, 7, 11, 15]
 target = 9
-print(two_sum(nums, target))`;
-                        break;
-                    case 'javascript':
-                        editor.value = `function twoSum(nums, target) {
+print(two_sum(nums, target))`,
+                javascript: `function twoSum(nums, target) {
     const numMap = {};
     for (let i = 0; i < nums.length; i++) {
         const complement = target - nums[i];
@@ -731,9 +738,30 @@ print(two_sum(nums, target))`;
 // Example usage
 const nums = [2, 7, 11, 15];
 const target = 9;
-console.log(twoSum(nums, target));`;
-                        break;
+console.log(twoSum(nums, target));`
+            };
+
+            function copyCode() {
+                const editor = document.getElementById('code-editor');
+                const resultText = document.querySelector('.compiler-result .result-text');
+                if (navigator.clipboard) {
+                    navigator.clipboard.writeText(editor.value).then(() => {
+                        resultText.textContent = 'Code copied to clipboard!';
+                    });
                 }
+            }
+
+            function resetCode() {
+                const language = document.getElementById('languageSelector').value;
+                const editor = document.getElementById('code-editor');
+                editor.value = CODE_TEMPLATES[language] || '';
+                document.querySelector('.compiler-result .result-text').textContent = 'Editor reset to starter code';
+            }
+
+            // Language selector change
+            document.getElementById('languageSelector').addEventListener('change', function () {
+                const editor = document.getElementById('code-editor');
+                editor.value = CODE_TEMPLATES[this.value] || '';
             });
 
             // Sidebar active item

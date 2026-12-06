@@ -5,7 +5,7 @@
 
     <body>
         <header>
-            <div class="logo">
+            <div class="logo" onclick="window.location.href='/dashboard'" style="cursor: pointer;">
                 <div class="logo-icon">
                     <i class="fas fa-code"></i>
                 </div>
@@ -304,13 +304,140 @@
             </div>
         </div>
 
+        <!-- Shared Dynamic Category Modal -->
+        <div class="modal" id="dynamic-category-modal">
+            <div class="modal-content">
+                <div class="modal-header" id="dynamic-modal-header">
+                    <h2 class="modal-title" id="dynamic-modal-title"></h2>
+                    <button class="close-modal" onclick="closeModal()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div id="dynamic-modal-projects"></div>
+                    <div class="action-buttons">
+                        <button class="btn btn-outline" onclick="closeModal()">Browse More Projects</button>
+                        <button class="btn btn-primary" onclick="startProject()">Let's Start</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <script>
+            const CATEGORY_PROJECTS = {
+                'cpp-development': {
+                    title: 'C++ Developer Projects',
+                    color: '#667eea',
+                    projects: [
+                        {
+                            icon: 'fas fa-terminal',
+                            name: 'Mini Shell & Process Manager',
+                            description: 'Build a lightweight command-line shell supporting pipelines, background tasks, and basic job control.',
+                            steps: [
+                                'Parse command input and split arguments/operators',
+                                'Implement process execution and I/O redirection',
+                                'Add built-in commands like cd, history, and exit',
+                                'Handle signals cleanly for child processes'
+                            ],
+                            skills: ['C++17', 'STL', 'OS Concepts', 'File Descriptors', 'CMake']
+                        }
+                    ]
+                },
+                'backend-development': {
+                    title: 'Backend Development Projects',
+                    color: '#9f7aea',
+                    projects: [
+                        {
+                            icon: 'fas fa-server',
+                            name: 'RESTful Task & Auth API',
+                            description: 'Create a scalable REST API with authentication, role-based access control, and rate limiting.',
+                            steps: [
+                                'Design relational or document schemas for users and tasks',
+                                'Set up Express routes and input validation middleware',
+                                'Implement JWT authentication and refresh tokens',
+                                'Write automated API integration tests'
+                            ],
+                            skills: ['Node.js', 'Express', 'PostgreSQL/MongoDB', 'JWT', 'REST API']
+                        }
+                    ]
+                },
+                'ai-ml': {
+                    title: 'AI/ML Projects',
+                    color: '#ed64a6',
+                    projects: [
+                        {
+                            icon: 'fas fa-brain',
+                            name: 'Resume Skill Matcher',
+                            description: 'Train an NLP model to compare resumes against job descriptions and highlight missing keywords.',
+                            steps: [
+                                'Collect and preprocess text datasets with Python',
+                                'Extract TF-IDF or embedding features for skill phrases',
+                                'Compute similarity scores and rank keyword gaps',
+                                'Expose predictions via a simple web API'
+                            ],
+                            skills: ['Python', 'scikit-learn', 'NLP', 'Pandas', 'FastAPI']
+                        }
+                    ]
+                },
+                'data-management': {
+                    title: 'Data Management Projects',
+                    color: '#ecc94b',
+                    textColor: 'var(--dark)',
+                    projects: [
+                        {
+                            icon: 'fas fa-database',
+                            name: 'Automated ETL Pipeline',
+                            description: 'Build an end-to-end ETL pipeline that ingests raw CSV/JSON logs, cleans anomalies, and loads analytics tables.',
+                            steps: [
+                                'Define data validation and schema rules',
+                                'Write extraction scripts for multi-source data',
+                                'Transform and deduplicate records with SQL/Python',
+                                'Schedule batch runs and monitor pipeline health'
+                            ],
+                            skills: ['SQL', 'Python', 'ETL', 'Data Modeling', 'PostgreSQL']
+                        }
+                    ]
+                }
+            };
+
+            function renderDynamicModal(category) {
+                const config = CATEGORY_PROJECTS[category];
+                if (!config) return false;
+
+                document.getElementById('dynamic-modal-title').textContent = config.title;
+                const modalHeader = document.getElementById('dynamic-modal-header');
+                modalHeader.style.backgroundColor = config.color;
+                modalHeader.style.color = config.textColor || 'white';
+
+                const container = document.getElementById('dynamic-modal-projects');
+                container.innerHTML = config.projects.map(project => `
+                    <div class="project-section">
+                        <h3 class="section-title"><i class="${project.icon}"></i>${project.name}</h3>
+                        <p class="project-description">${project.description}</p>
+                        <h4 class="section-title"><i class="fas fa-list-ol"></i>Implementation Steps</h4>
+                        <ol class="steps-list">
+                            ${project.steps.map(step => `<li class="step-item">${step}</li>`).join('')}
+                        </ol>
+                        <h4 class="section-title"><i class="fas fa-tools"></i>Required Skills</h4>
+                        <div class="skills-container">
+                            ${project.skills.map(skill => `<span class="skill-tag">${skill}</span>`).join('')}
+                        </div>
+                    </div>
+                `).join('');
+
+                return true;
+            }
+
             // Modal functionality
             function openModal(category) {
-                document.getElementById(`${category}-modal`).style.display = 'block';
+                let modal = document.getElementById(`${category}-modal`);
+                if (!modal && renderDynamicModal(category)) {
+                    modal = document.getElementById('dynamic-category-modal');
+                }
+                if (!modal) return;
+
+                modal.style.display = 'block';
                 setTimeout(() => {
-                    document.querySelector(`#${category}-modal .modal-content`).style.transform = 'translateY(0)';
-                    document.querySelector(`#${category}-modal .modal-content`).style.opacity = '1';
+                    modal.querySelector('.modal-content').style.transform = 'translateY(0)';
+                    modal.querySelector('.modal-content').style.opacity = '1';
                 }, 10);
             }
 
@@ -330,12 +457,18 @@
                 // In a real app, this would redirect to the project workspace
             }
 
-            // Close modal when clicking outside
+            // Close modal when clicking outside or pressing Escape
             window.onclick = function (event) {
                 if (event.target.classList.contains('modal')) {
                     closeModal();
                 }
-            }
+            };
+
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape') {
+                    closeModal();
+                }
+            });
 
             // Sidebar active item
             const sidebarItems = document.querySelectorAll('.sidebar-item');

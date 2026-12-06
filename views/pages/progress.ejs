@@ -5,7 +5,7 @@
 
     <body>
         <header>
-            <div class="logo">
+            <div class="logo" onclick="window.location.href='/dashboard'" style="cursor: pointer;">
                 <div class="logo-icon">
                     <i class="fas fa-code"></i>
                 </div>
@@ -14,7 +14,7 @@
 
             <div class="user-profile">
                 <div class="user-avatar pulse">
-                    <span>JD</span>
+                    <span>MOA</span>
                 </div>
                 <div class="user-dropdown">
                     <a href="/profile" class="dropdown-item">
@@ -363,6 +363,24 @@
                     });
                     card.addEventListener('mouseleave', () => {
                         card.querySelector('.course-image').style.transform = 'scale(1)';
+                    });
+                });
+
+                // Live course search filter
+                searchBox.addEventListener('input', function () {
+                    const query = this.value.trim().toLowerCase();
+                    courseCards.forEach(card => {
+                        const title = card.querySelector('.course-title').textContent.toLowerCase();
+                        const desc = card.querySelector('.course-description').textContent.toLowerCase();
+                        card.style.display = (title.includes(query) || desc.includes(query)) ? '' : 'none';
+                    });
+                });
+
+                document.querySelector('.view-all').addEventListener('click', function (e) {
+                    e.preventDefault();
+                    searchBox.value = '';
+                    courseCards.forEach(card => {
+                        card.style.display = '';
                     });
                 });
             });
