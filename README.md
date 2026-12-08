@@ -1,36 +1,60 @@
-# Achieva — Coding Learning & Progress Tracking Platform
+# Achieva: Coding Learning & Progress Tracking Platform 🚀
 
-> **Note:** This project was made in our **first year** of college as an early full-stack/web development project to explore Node.js, Express, EJS templating, and responsive UI design.
+![License](https://img.shields.io/badge/license-ISC-green)
+![Node.js](https://img.shields.io/badge/Node.js-18%2B-339933?logo=node.js&logoColor=white)
+![Express](https://img.shields.io/badge/Express-5-000000?logo=express&logoColor=white)
+![EJS](https://img.shields.io/badge/Templating-EJS-B4CA65)
+![pnpm](https://img.shields.io/badge/pnpm-package%20manager-F69220?logo=pnpm&logoColor=white)
+
+## Overview 🔭
 
 **Achieva** is a student-built web application designed to help learners track their coding journey, practice DSA problems, explore guided project ideas, monitor course progress, and prepare resumes for placements.
 
----
+Built in our **first year** of college as an early full-stack web development project, Achieva explores **Node.js**, **Express**, **EJS templating**, and **responsive UI design**—bringing essential developer growth tools together into one unified platform.
 
-## Features
-
-- **Landing Page (`/`)**: Hero section with animated floating code snippets, platform overview, and creator profiles.
-- **Authentication UI (`/login`)**: Client-side login, sign-up (with password match validation), and password-reset card transitions.
-- **Coding Dashboard (`/dashboard`)**:
-  - Summary stats (problems solved, streak, skill level, milestone tracking).
-  - Interactive **Chart.js** line chart (problem-solving trends) and skill radar chart.
-  - Built-in **Practice Compiler Modal** with multi-language starter templates (C++, Java, Python, JavaScript), copy/reset controls, and simulated test case execution.
-- **Industry Project Hub (`/project`)**: Curated project categories (Web Development, Mobile Development, C++ Developer, Backend Development, AI/ML, Data Management) with detailed implementation steps and required skill tags.
-- **Course & Skill Progress (`/progress`)**: Track completion across 16 programming and CS courses with a live search filter.
-- **CV & Resume Guide (`/resources`)**: ATS/ATI score explanation, scoring formula, improvement tips, and downloadable PDF resume templates (`ep.pdf`, `cc.pdf`, `rg.pdf`).
-- **Developer Profile (`/profile`)**: User profile overview, coding goals, upcoming global coding contests, tech trends, and career opportunities.
+> "Track your coding journey, build real-world projects, and prepare for placements—all in one place."
 
 ---
 
-## Tech Stack
+## ✨ Key Features
 
-- **Backend:** Node.js, Express 5, EJS
-- **Frontend:** HTML5, CSS3, Vanilla JavaScript, Bootstrap 5, Chart.js, ApexCharts, Font Awesome 6
-- **Utilities:** `dotenv`, `open`, `nodemon`
-- **Package Manager:** `pnpm`
+### 🏠 Landing Page (`/`)
+- Hero section with animated floating code snippets, platform overview, and creator profiles.
+
+### 🔐 Authentication UI (`/login`)
+- Client-side login, sign-up (with password match validation), and password-reset card transitions.
+
+### 📊 Coding Dashboard (`/dashboard`)
+- **Summary Stats:** Track problems solved, coding streak, skill level, and milestone progress.
+- **Interactive Analytics:** **Chart.js** line chart for problem-solving trends and a skill radar chart.
+- **Practice Compiler Modal:** Built-in multi-language starter templates (**C++**, **Java**, **Python**, **JavaScript**) with copy/reset controls and simulated test case execution.
+
+### 💡 Industry Project Hub (`/project`)
+- Curated project categories (**Web Development**, **Mobile Development**, **C++ Developer**, **Backend Development**, **AI/ML**, **Data Management**) featuring detailed implementation steps and required skill tags.
+
+### 📚 Course & Skill Progress (`/progress`)
+- Track completion across **16 programming and CS courses** with a live search filter.
+
+### 📄 CV & Resume Guide (`/resources`)
+- Detailed ATS/ATI score explanation, scoring formula, improvement tips, and downloadable PDF resume templates (`ep.pdf`, `cc.pdf`, `rg.pdf`).
+
+### 👤 Developer Profile (`/profile`)
+- User profile overview, coding goals, upcoming global coding contests, tech trends, and career opportunities.
 
 ---
 
-## Project Structure
+## 🛠️ Tech Stack
+
+| Category | Technologies |
+| --- | --- |
+| **Backend** | Node.js, Express 5, EJS |
+| **Frontend** | HTML5, CSS3, Vanilla JavaScript, Bootstrap 5, Chart.js, ApexCharts, Font Awesome 6 |
+| **Utilities** | `dotenv`, `open`, `nodemon` |
+| **Package Manager** | `pnpm` |
+
+---
+
+## 📁 Project Structure
 
 ```text
 Achieva/
@@ -57,11 +81,11 @@ Achieva/
 
 ---
 
-## Getting Started
+## 🚀 Getting Started
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/en/download) (v18+ recommended)
+- [Node.js](https://nodejs.org/en/download) (`v18+` recommended)
 - [pnpm](https://pnpm.io/) package manager:
   ```bash
   npm install -g pnpm
@@ -90,7 +114,7 @@ Achieva/
      pnpm run serve
      ```
 
-4. Open the URL printed in your terminal (for example `http://localhost:3000` or your local network IP). The server automatically opens your default browser unless `OPEN_BROWSER=false` is set.
+4. Open the URL printed in your terminal (e.g., `http://localhost:3000` or your local network IP). The server automatically opens your default browser unless `OPEN_BROWSER=false` is set.
 
 ### Environment Variables (Optional)
 
@@ -102,7 +126,7 @@ Achieva/
 
 ---
 
-## Routes
+## 🗺️ Routes
 
 | Route | Description |
 | --- | --- |
@@ -116,9 +140,9 @@ Achieva/
 
 ---
 
-## Creators
+## 👥 Creators
 
-Built in our **first year** by:
+Built in our **first year** of college by:
 
 - **Madhav Khobare** — Lead Developer ([GitHub](https://github.com/MadhavK3))
 - **Om Bharambe** — Backend Developer ([GitHub](https://github.com/om29-dev))
@@ -126,6 +150,6 @@ Built in our **first year** by:
 
 ---
 
-## License
+## 📄 License
 
 This project is licensed under the **ISC** License.
